@@ -4,15 +4,15 @@ import KpiCards from "@/components/KpiCards";
 import TablaDetalle from "@/components/TablaDetalle";
 import hallazgosJson from "@/data/hallazgos.json";
 import resultadosJson from "@/data/resultados.json";
-import type { Hallazgo, MetricaTarea, MetricasGlobales, Resultados, SatisfaccionPregunta } from "@/lib/tipos";
+import { metricasGlobales, metricasPorTarea, satisfaccionPorPregunta } from "@/lib/metricas";
+import type { Hallazgo, Resultados } from "@/lib/tipos";
 
 const resultados = resultadosJson as Resultados;
 const hallazgos = hallazgosJson as Hallazgo[];
 
-// Valores temporales hasta conectar lib/metricas.ts
-const globales: MetricasGlobales = { eficacia: 0, tiempoPromedio: 0, frecuenciaErrores: 0, satisfaccion: 0 };
-const porTarea: MetricaTarea[] = [];
-const porPregunta: SatisfaccionPregunta[] = [];
+const globales = metricasGlobales(resultados);
+const porTarea = metricasPorTarea(resultados);
+const porPregunta = satisfaccionPorPregunta(resultados);
 
 export default function Home() {
   return (
