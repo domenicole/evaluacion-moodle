@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Evaluación de la Calidad en Uso de Moodle (ISO/IEC 25022)
 
-## Getting Started
+Dashboard web que presenta las métricas de calidad en uso de Moodle obtenidas con 5 estudiantes que hicieron 5 tareas académicas habituales.
 
-First, run the development server:
+**Pregunta guía:** ¿Qué tan buena es la calidad en uso de Moodle para un estudiante al realizar actividades académicas habituales?
+
+**Equipo:** Dome · Andrea · Alisson · Saray
+
+## Cómo correrlo
+
+Requiere Node.js 20 o superior.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev                    # desarrollo → http://localhost:3000
+npm run build && npm start     # versión de producción para la demo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Con `npm run dev` los cambios en `data/*.json` se ven al instante. Con `npm start` hay que volver a correr `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tareas evaluadas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Código | Tarea |
+|---|---|
+| T1 | Ingresar al curso |
+| T2 | Descargar un recurso |
+| T3 | Participar en un foro |
+| T4 | Entregar una tarea |
+| T5 | Consultar una calificación |
 
-## Learn More
+## Indicadores
 
-To learn more about Next.js, take a look at the following resources:
+| Indicador | Fórmula | Unidad |
+|---|---|---|
+| Eficacia | completadas ÷ intentos × 100 | % |
+| Eficiencia | tiempo total de las completadas ÷ nº completadas | s |
+| Frecuencia de errores | errores ÷ ejecuciones | errores/tarea |
+| Satisfacción | promedio de la encuesta 1–5 | / 5 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Umbrales del semáforo (`lib/umbrales.ts`):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Indicador | Bueno | Aceptable | Problema |
+|---|---|---|---|
+| Eficacia | ≥ 80 % | 60–79 % | < 60 % |
+| Tiempo por tarea | ≤ 60 s | 61–120 s | > 120 s |
+| Errores por tarea | ≤ 0.5 | 0.6–1.5 | > 1.5 |
+| Satisfacción | ≥ 4.0 | 3.0–3.9 | < 3.0 |
 
-## Deploy on Vercel
+## Estructura
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/page.tsx              Dashboard (arma todas las secciones)
+components/
+  Encabezado.tsx          Objetivo, pregunta guía y resumen de la prueba
+  KpiCards.tsx            Tarjetas de indicadores globales
+  Graficos.tsx            Gráficos por tarea y por pregunta (Recharts)
+  TablaDetalle.tsx        Tabla con todas las ejecuciones
+  Hallazgos.tsx           Problemas de usabilidad, mejoras y conclusión
+  Metodologia.tsx         Tareas evaluadas y fórmulas
+lib/
+  tipos.ts                Tipos, tareas y preguntas de la encuesta
+  metricas.ts             Cálculo de los indicadores
+  umbrales.ts             Niveles y colores del semáforo
+data/
+  resultados.json         Participantes, encuestas y registros de cada tarea
+  hallazgos.json          Hallazgos y mejoras propuestas
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Formato de los datos
+
+`data/resultados.json`:
+
+```json
+{
+  "participantes": [
+    { "id": "P1", "perfil": "Estudiante 5to semestre", "satisfaccion": [4, 3, 4, 5, 4], "comentario": "" }
+  ],
+  "registros": [
+    { "participante": "P1", "tarea": "T1", "completada": true, "tiempoSeg": 18, "errores": 0, "observacion": "" }
+  ]
+}
+```
+
+- `satisfaccion`: 5 respuestas de 1 a 5, en el orden de `PREGUNTAS` en `lib/tipos.ts`.
+- `tiempoSeg`: segundos. Si la tarea no se completó, `completada: false` (no cuenta para el tiempo promedio).
+
+`data/hallazgos.json`:
+
+```json
+[
+  { "tarea": "T4", "problema": "...", "evidencia": "...", "mejora": "...", "prioridad": "Alta" }
+]
+```
+
+## Trabajo en equipo
+
+1. `git checkout main && git pull origin main`
+2. `git checkout -b feat/<tu-rama>`
+3. Commits pequeños → `git push -u origin feat/<tu-rama>`
+4. Antes de mergear: `git merge main` y `npm run build`
+5. Abrir PR a `main`, mergearlo y avisar en el grupo
