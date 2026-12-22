@@ -6,6 +6,8 @@ Dashboard web que presenta las métricas de calidad en uso de Moodle obtenidas c
 
 **Equipo:** Dome · Andrea · Alisson · Saray
 
+**Plan de trabajo:** [docs/PLAN.md](docs/PLAN.md)
+
 ## Cómo correrlo
 
 Requiere Node.js 20 o superior.
