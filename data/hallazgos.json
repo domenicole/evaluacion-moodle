@@ -1,9 +1,37 @@
 [
   {
     "tarea": "T4",
-    "problema": "DATO DE PRUEBA - El botón para enviar la tarea no es evidente",
-    "evidencia": "3 de 5 participantes cometieron errores; 1 no logró entregar",
-    "mejora": "Destacar el botón 'Enviar tarea' y mostrar una confirmación visible al terminar",
+    "problema": "El envío de la tarea y su confirmación no son claros",
+    "evidencia": "1 de 5 participantes no logró entregar (180 s, 3 errores); 4 de 5 cometieron al menos un error; tiempo promedio de 102 s",
+    "mejora": "Destacar el botón 'Enviar tarea' y mostrar una confirmación visible cuando la entrega se completa",
     "prioridad": "Alta"
+  },
+  {
+    "tarea": "T5",
+    "problema": "Las calificaciones están escondidas dentro del menú",
+    "evidencia": "1 de 5 participantes no encontró la sección (180 s); 2 de 5 dudaron antes de ubicarla",
+    "mejora": "Agregar un acceso directo a 'Calificaciones' en el panel del curso y en la barra de navegación",
+    "prioridad": "Alta"
+  },
+  {
+    "tarea": "T3",
+    "problema": "Crear un tema o responder en el foro no es evidente",
+    "evidencia": "1 de 5 participantes no logró publicar; 7 errores en total; tiempo promedio de 81 s",
+    "mejora": "Hacer más visible el botón 'Responder' y guiar la creación de un nuevo tema con un texto de ayuda",
+    "prioridad": "Media"
+  },
+  {
+    "tarea": "T2",
+    "problema": "Confusión entre abrir y descargar el recurso",
+    "evidencia": "1 de 5 participantes abrió el recurso en lugar de descargarlo",
+    "mejora": "Usar un botón de descarga explícito con el ícono y el texto 'Descargar'",
+    "prioridad": "Baja"
+  },
+  {
+    "tarea": "T1",
+    "problema": "El acceso al curso requiere varios clics desde la página principal",
+    "evidencia": "1 de 5 participantes buscó el curso en 'Página principal' y tardó 35 s, frente a un promedio de 20 s del grupo",
+    "mejora": "Mostrar los cursos activos como accesos directos en el panel principal",
+    "prioridad": "Baja"
   }
 ]
