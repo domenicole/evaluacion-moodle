@@ -1,8 +1,8 @@
 import Encabezado from "@/components/Encabezado";
 import Graficos from "@/components/Graficos";
 import Hallazgos from "@/components/Hallazgos";
-import KpiCards from "@/components/KpiCards";
 import Metodologia from "@/components/Metodologia";
+import Respuesta from "@/components/Respuesta";
 import TablaDetalle from "@/components/TablaDetalle";
 import hallazgosJson from "@/data/hallazgos.json";
 import resultadosJson from "@/data/resultados.json";
@@ -18,10 +18,28 @@ const porPregunta = satisfaccionPorPregunta(resultados);
 
 const EQUIPO = ["Dome", "Andrea", "Alisson", "Saray"];
 
-function Seccion({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+function Seccion({
+  numero,
+  titulo,
+  descripcion,
+  children,
+}: {
+  numero: string;
+  titulo: string;
+  descripcion?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-xl font-semibold">{titulo}</h2>
+    <section className="flex flex-col gap-5">
+      <div className="flex flex-col gap-1 border-t border-rule pt-4 sm:flex-row sm:items-baseline sm:gap-6">
+        <h2 className="flex items-center gap-2.5 text-xl font-semibold tracking-tight">
+          <span className="rounded-tr-lg rounded-bl-lg bg-rosa px-1.5 py-0.5 font-mono text-xs font-medium">
+            {numero}
+          </span>
+          {titulo}
+        </h2>
+        {descripcion && <p className="text-sm text-ink-2 sm:ml-auto sm:max-w-md sm:text-right">{descripcion}</p>}
+      </div>
       {children}
     </section>
   );
@@ -30,32 +48,39 @@ function Seccion({ titulo, children }: { titulo: string; children: React.ReactNo
 export default function Home() {
   return (
     <>
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-10">
+      <main className="mx-auto flex w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 flex-col gap-14 py-8 lg:gap-16">
         <Encabezado participantes={resultados.participantes.length} ejecuciones={resultados.registros.length} />
 
-        <Seccion titulo="Indicadores globales">
-          <KpiCards globales={globales} />
-        </Seccion>
+        <Respuesta
+          globales={globales}
+          porTarea={porTarea}
+          registros={resultados.registros}
+          participantes={resultados.participantes.length}
+        />
 
-        <Seccion titulo="Resultados por tarea">
+        <Seccion numero="01" titulo="Resultados por tarea" descripcion="Cada barra se colorea según la meta de su indicador.">
           <Graficos porTarea={porTarea} porPregunta={porPregunta} />
         </Seccion>
 
-        <Seccion titulo="Detalle de ejecuciones">
-          <TablaDetalle registros={resultados.registros} />
-        </Seccion>
-
-        <Seccion titulo="Hallazgos y mejoras">
+        <Seccion
+          numero="02"
+          titulo="Hallazgos y mejoras"
+          descripcion="Problemas observados durante la prueba, ordenados por prioridad."
+        >
           <Hallazgos hallazgos={hallazgos} />
         </Seccion>
 
-        <Seccion titulo="Metodología">
+        <Seccion numero="03" titulo="Detalle de ejecuciones" descripcion="Registro de cada tarea por participante.">
+          <TablaDetalle registros={resultados.registros} />
+        </Seccion>
+
+        <Seccion numero="04" titulo="Metodología">
           <Metodologia />
         </Seccion>
       </main>
 
-      <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500">
-        Equipo: {EQUIPO.join(" · ")}
+      <footer className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 pb-10">
+        <p className="border-t border-rule pt-6 text-sm text-ink-2">Equipo: {EQUIPO.join(" · ")}</p>
       </footer>
     </>
   );

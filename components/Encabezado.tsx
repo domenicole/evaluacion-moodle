@@ -2,38 +2,33 @@ const FECHA_PRUEBA = "21 de diciembre de 2026";
 
 export default function Encabezado({ participantes, ejecuciones }: { participantes: number; ejecuciones: number }) {
   const datos = [
-    { valor: participantes, etiqueta: "participantes" },
-    { valor: 5, etiqueta: "tareas" },
-    { valor: ejecuciones, etiqueta: "ejecuciones" },
+    { etiqueta: "Participantes", valor: participantes },
+    { etiqueta: "Tareas", valor: 5 },
+    { etiqueta: "Ejecuciones", valor: ejecuciones },
+    { etiqueta: "Fecha de la prueba", valor: FECHA_PRUEBA },
   ];
 
   return (
-    <header className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <p className="text-sm font-semibold uppercase tracking-wide text-orange-600">ISO/IEC 25022 · Calidad en uso</p>
-        <h1 className="text-3xl font-bold sm:text-4xl">Evaluación de la calidad en uso de Moodle</h1>
-        <p className="max-w-3xl text-slate-600">
-          Aplicamos métricas de la norma ISO/IEC 25022 a estudiantes que realizaron actividades académicas
-          habituales en Moodle, para medir su eficacia, eficiencia, errores y satisfacción.
+    <header className="grid gap-6 pt-2 sm:pt-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
+      <div className="flex flex-col gap-3">
+        <p className="text-xs font-medium tracking-wide text-verde-oscuro uppercase">ISO/IEC 25022 · Calidad en uso</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          Evaluación de la calidad en uso de Moodle
+        </h1>
+        <p className="max-w-2xl text-ink-2">
+          Cinco estudiantes realizaron actividades académicas habituales en Moodle mientras medíamos su eficacia,
+          eficiencia, errores y satisfacción con métricas de la norma ISO/IEC 25022.
         </p>
       </div>
 
-      <blockquote className="rounded-xl border-l-4 border-orange-500 bg-white p-4 shadow-sm">
-        <p className="text-sm font-semibold text-slate-500">Pregunta guía</p>
-        <p className="text-lg">
-          ¿Qué tan buena es la calidad en uso de Moodle para un estudiante al realizar actividades académicas
-          habituales?
-        </p>
-      </blockquote>
-
-      <div className="flex flex-wrap gap-3 text-sm">
+      <dl className="flex flex-wrap gap-x-8 gap-y-3 rounded-tl-[32px] rounded-br-[32px] bg-crema px-6 py-5">
         {datos.map((d) => (
-          <span key={d.etiqueta} className="rounded-full border border-slate-200 bg-white px-3 py-1">
-            <strong>{d.valor}</strong> {d.etiqueta}
-          </span>
+          <div key={d.etiqueta}>
+            <dt className="text-xs text-muted">{d.etiqueta}</dt>
+            <dd className="font-medium whitespace-nowrap">{d.valor}</dd>
+          </div>
         ))}
-        <span className="rounded-full border border-slate-200 bg-white px-3 py-1">Prueba: {FECHA_PRUEBA}</span>
-      </div>
+      </dl>
     </header>
   );
 }
