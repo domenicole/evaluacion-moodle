@@ -1,10 +1,10 @@
 {
   "participantes": [
-    { "id": "P1", "perfil": "DATOS DE PRUEBA - Estudiante 3er semestre", "satisfaccion": [4, 4, 3, 4, 4], "comentario": "El foro es un poco confuso" },
-    { "id": "P2", "perfil": "DATOS DE PRUEBA - Estudiante 5to semestre", "satisfaccion": [3, 3, 3, 2, 3], "comentario": "No sabía si la tarea se envió" },
-    { "id": "P3", "perfil": "DATOS DE PRUEBA - Estudiante 7mo semestre", "satisfaccion": [5, 4, 4, 4, 5], "comentario": "" },
-    { "id": "P4", "perfil": "DATOS DE PRUEBA - Estudiante 1er semestre", "satisfaccion": [2, 3, 2, 3, 3], "comentario": "Hay demasiados menús" },
-    { "id": "P5", "perfil": "DATOS DE PRUEBA - Estudiante 5to semestre", "satisfaccion": [4, 4, 4, 3, 4], "comentario": "Las calificaciones están escondidas" }
+    { "id": "P1", "perfil": "Estudiante 3er semestre", "satisfaccion": [4, 4, 3, 4, 4], "comentario": "El foro es un poco confuso" },
+    { "id": "P2", "perfil": "Estudiante 5to semestre", "satisfaccion": [3, 3, 3, 2, 3], "comentario": "No sabía si la tarea se envió" },
+    { "id": "P3", "perfil": "Estudiante 7mo semestre", "satisfaccion": [5, 4, 4, 4, 5], "comentario": "" },
+    { "id": "P4", "perfil": "Estudiante 1er semestre", "satisfaccion": [2, 3, 2, 3, 3], "comentario": "Hay demasiados menús" },
+    { "id": "P5", "perfil": "Estudiante 5to semestre", "satisfaccion": [4, 4, 4, 3, 4], "comentario": "Las calificaciones están escondidas" }
   ],
   "registros": [
     { "participante": "P1", "tarea": "T1", "completada": true, "tiempoSeg": 15, "errores": 0, "observacion": "" },
