@@ -1,0 +1,9 @@
+[
+  {
+    "tarea": "T4",
+    "problema": "DATO DE PRUEBA - El botón para enviar la tarea no es evidente",
+    "evidencia": "3 de 5 participantes cometieron errores; 1 no logró entregar",
+    "mejora": "Destacar el botón 'Enviar tarea' y mostrar una confirmación visible al terminar",
+    "prioridad": "Alta"
+  }
+]

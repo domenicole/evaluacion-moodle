@@ -1,0 +1,40 @@
+{
+  "participantes": [
+    { "id": "P1", "perfil": "DATOS DE PRUEBA - Estudiante 3er semestre", "satisfaccion": [4, 4, 3, 4, 4], "comentario": "El foro es un poco confuso" },
+    { "id": "P2", "perfil": "DATOS DE PRUEBA - Estudiante 5to semestre", "satisfaccion": [3, 3, 3, 2, 3], "comentario": "No sabía si la tarea se envió" },
+    { "id": "P3", "perfil": "DATOS DE PRUEBA - Estudiante 7mo semestre", "satisfaccion": [5, 4, 4, 4, 5], "comentario": "" },
+    { "id": "P4", "perfil": "DATOS DE PRUEBA - Estudiante 1er semestre", "satisfaccion": [2, 3, 2, 3, 3], "comentario": "Hay demasiados menús" },
+    { "id": "P5", "perfil": "DATOS DE PRUEBA - Estudiante 5to semestre", "satisfaccion": [4, 4, 4, 3, 4], "comentario": "Las calificaciones están escondidas" }
+  ],
+  "registros": [
+    { "participante": "P1", "tarea": "T1", "completada": true, "tiempoSeg": 15, "errores": 0, "observacion": "" },
+    { "participante": "P1", "tarea": "T2", "completada": true, "tiempoSeg": 28, "errores": 0, "observacion": "" },
+    { "participante": "P1", "tarea": "T3", "completada": true, "tiempoSeg": 75, "errores": 1, "observacion": "Buscó el botón para responder" },
+    { "participante": "P1", "tarea": "T4", "completada": true, "tiempoSeg": 92, "errores": 1, "observacion": "Dejó la entrega como borrador al inicio" },
+    { "participante": "P1", "tarea": "T5", "completada": true, "tiempoSeg": 40, "errores": 0, "observacion": "" },
+
+    { "participante": "P2", "tarea": "T1", "completada": true, "tiempoSeg": 22, "errores": 0, "observacion": "" },
+    { "participante": "P2", "tarea": "T2", "completada": true, "tiempoSeg": 35, "errores": 1, "observacion": "Abrió el recurso en lugar de descargarlo" },
+    { "participante": "P2", "tarea": "T3", "completada": true, "tiempoSeg": 110, "errores": 2, "observacion": "Entró a otro foro primero" },
+    { "participante": "P2", "tarea": "T4", "completada": false, "tiempoSeg": 180, "errores": 3, "observacion": "No encontró el botón Enviar tarea" },
+    { "participante": "P2", "tarea": "T5", "completada": true, "tiempoSeg": 65, "errores": 1, "observacion": "Buscó en el perfil antes que en Calificaciones" },
+
+    { "participante": "P3", "tarea": "T1", "completada": true, "tiempoSeg": 12, "errores": 0, "observacion": "" },
+    { "participante": "P3", "tarea": "T2", "completada": true, "tiempoSeg": 20, "errores": 0, "observacion": "" },
+    { "participante": "P3", "tarea": "T3", "completada": true, "tiempoSeg": 55, "errores": 0, "observacion": "" },
+    { "participante": "P3", "tarea": "T4", "completada": true, "tiempoSeg": 70, "errores": 0, "observacion": "" },
+    { "participante": "P3", "tarea": "T5", "completada": true, "tiempoSeg": 30, "errores": 0, "observacion": "" },
+
+    { "participante": "P4", "tarea": "T1", "completada": true, "tiempoSeg": 35, "errores": 1, "observacion": "Buscó el curso en Página principal" },
+    { "participante": "P4", "tarea": "T2", "completada": true, "tiempoSeg": 48, "errores": 1, "observacion": "" },
+    { "participante": "P4", "tarea": "T3", "completada": false, "tiempoSeg": 180, "errores": 3, "observacion": "No supo cómo crear un nuevo tema" },
+    { "participante": "P4", "tarea": "T4", "completada": true, "tiempoSeg": 140, "errores": 2, "observacion": "Subió el archivo pero tardó en confirmar el envío" },
+    { "participante": "P4", "tarea": "T5", "completada": false, "tiempoSeg": 180, "errores": 2, "observacion": "No encontró la sección de calificaciones" },
+
+    { "participante": "P5", "tarea": "T1", "completada": true, "tiempoSeg": 18, "errores": 0, "observacion": "" },
+    { "participante": "P5", "tarea": "T2", "completada": true, "tiempoSeg": 25, "errores": 0, "observacion": "" },
+    { "participante": "P5", "tarea": "T3", "completada": true, "tiempoSeg": 85, "errores": 1, "observacion": "" },
+    { "participante": "P5", "tarea": "T4", "completada": true, "tiempoSeg": 105, "errores": 1, "observacion": "Dudó si la tarea se había enviado" },
+    { "participante": "P5", "tarea": "T5", "completada": true, "tiempoSeg": 70, "errores": 1, "observacion": "Revisó el menú lateral dos veces" }
+  ]
+}
