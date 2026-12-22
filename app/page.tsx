@@ -1,6 +1,8 @@
+import Encabezado from "@/components/Encabezado";
 import Graficos from "@/components/Graficos";
 import Hallazgos from "@/components/Hallazgos";
 import KpiCards from "@/components/KpiCards";
+import Metodologia from "@/components/Metodologia";
 import TablaDetalle from "@/components/TablaDetalle";
 import hallazgosJson from "@/data/hallazgos.json";
 import resultadosJson from "@/data/resultados.json";
@@ -14,33 +16,47 @@ const globales = metricasGlobales(resultados);
 const porTarea = metricasPorTarea(resultados);
 const porPregunta = satisfaccionPorPregunta(resultados);
 
+const EQUIPO = ["Dome", "Andrea", "Alisson", "Saray"];
+
+function Seccion({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="text-xl font-semibold">{titulo}</h2>
+      {children}
+    </section>
+  );
+}
+
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-10">
-      <header>
-        <h1 className="text-3xl font-bold">Calidad en uso de Moodle</h1>
-        <p className="text-slate-600">Evaluación con métricas ISO/IEC 25022</p>
-      </header>
+    <>
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-10">
+        <Encabezado participantes={resultados.participantes.length} ejecuciones={resultados.registros.length} />
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-xl font-semibold">Indicadores globales</h2>
-        <KpiCards globales={globales} />
-      </section>
+        <Seccion titulo="Indicadores globales">
+          <KpiCards globales={globales} />
+        </Seccion>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-xl font-semibold">Resultados por tarea</h2>
-        <Graficos porTarea={porTarea} porPregunta={porPregunta} />
-      </section>
+        <Seccion titulo="Resultados por tarea">
+          <Graficos porTarea={porTarea} porPregunta={porPregunta} />
+        </Seccion>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-xl font-semibold">Detalle de ejecuciones</h2>
-        <TablaDetalle registros={resultados.registros} />
-      </section>
+        <Seccion titulo="Detalle de ejecuciones">
+          <TablaDetalle registros={resultados.registros} />
+        </Seccion>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-xl font-semibold">Hallazgos y mejoras</h2>
-        <Hallazgos hallazgos={hallazgos} />
-      </section>
-    </main>
+        <Seccion titulo="Hallazgos y mejoras">
+          <Hallazgos hallazgos={hallazgos} />
+        </Seccion>
+
+        <Seccion titulo="Metodología">
+          <Metodologia />
+        </Seccion>
+      </main>
+
+      <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+        Equipo: {EQUIPO.join(" · ")}
+      </footer>
+    </>
   );
 }
