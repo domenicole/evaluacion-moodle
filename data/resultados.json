@@ -1,10 +1,10 @@
 {
   "participantes": [
-    { "id": "P1", "perfil": "Estudiante 3er semestre", "satisfaccion": [4, 4, 3, 4, 4], "comentario": "El foro es un poco confuso" },
-    { "id": "P2", "perfil": "Estudiante 5to semestre", "satisfaccion": [3, 3, 3, 2, 3], "comentario": "No sabía si la tarea se envió" },
-    { "id": "P3", "perfil": "Estudiante 7mo semestre", "satisfaccion": [5, 4, 4, 4, 5], "comentario": "" },
-    { "id": "P4", "perfil": "Estudiante 1er semestre", "satisfaccion": [2, 3, 2, 3, 3], "comentario": "Hay demasiados menús" },
-    { "id": "P5", "perfil": "Estudiante 5to semestre", "satisfaccion": [4, 4, 4, 3, 4], "comentario": "Las calificaciones están escondidas" }
+    { "id": "P1", "perfil": "Saray - estudiante de 7mo semestre", "satisfaccion": [4, 5, 4, 3, 3], "comentario": "Entender el funcionamiento de foros dentro de Moodle" },
+    { "id": "P2", "perfil": "Andrea - estudiante de 7mo semestre", "satisfaccion": [5, 4, 3, 5, 4], "comentario": "Entender las ponderaciones y notas dentro de la sección de «Calificaciones» de Moodle" },
+    { "id": "P3", "perfil": "Estudiante nuevo", "satisfaccion": [4, 3, 4, 2, 4], "comentario": "Descargar archivos y saber si un archivo se entregó o quedó como borrador" },
+    { "id": "P4", "perfil": "Estudiante 5to semestre", "satisfaccion": [4, 5, 4, 4, 5], "comentario": "No fue complicado, estoy familiarizado" },
+    { "id": "P5", "perfil": "Daniela - estudiante de 5to semestre", "satisfaccion": [4, 3, 3, 2, 3], "comentario": "Identificar las opciones para responder en los foros y confirmar que la tarea se hubiera enviado correctamente, ya que podía quedar guardada como borrador." }
   ],
   "registros": [
     { "participante": "P1", "tarea": "T1", "completada": true, "tiempoSeg": 2.3, "errores": 0, "observacion": "" },
